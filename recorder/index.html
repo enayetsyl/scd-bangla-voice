@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCD Voice Recorder</title>
+<style>
+  :root { --bg:#f6f4ef; --ink:#1d2321; --muted:#6b726f; --ok:#2e7d4f; --warn:#b26a00; --bad:#b3261e; --card:#fff; --line:#e3dfd6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Noto Sans Bengali","Hind Siliguri","Nirmala UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:12px 20px; border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { font-size:18px; margin:0 12px 0 0; }
+  button { font:inherit; font-size:15px; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  button:disabled { opacity:.45; cursor:default; }
+  main { max-width:980px; margin:0 auto; padding:24px 20px 60px; }
+  .status { color:var(--muted); font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px; margin-top:18px; }
+  .sentence { font-size:38px; line-height:1.6; min-height:130px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:14px; margin-bottom:10px; }
+  .meter { height:14px; background:#eee; border-radius:7px; overflow:hidden; margin-top:18px; }
+  .meter > div { height:100%; width:0; background:var(--ok); transition:width .05s; }
+  .state { font-size:20px; margin-top:14px; min-height:30px; }
+  .rec { color:var(--bad); font-weight:700; }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  .keys { margin-top:18px; color:var(--muted); font-size:15px; line-height:1.9; }
+  kbd { background:#fff; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 7px; font-family:inherit; }
+  .progress { height:6px; background:#e7e3da; border-radius:3px; margin-top:12px; overflow:hidden; }
+  .progress > div { height:100%; background:var(--ok); width:0; }
+  .controls { display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SCD ভয়েস রেকর্ডার</h1>
+  <button id="btnFolder" class="primary">১. রেকর্ডিং ফোল্ডার বেছে নিন</button>
+  <button id="btnScript" disabled>২. সেশন ফাইল খুলুন</button>
+  <input id="fileScript" type="file" accept=".json" class="hidden">
+  <span class="status" id="setup">Chrome বা Edge ব্যবহার করুন।</span>
+</header>
+<main>
+  <div id="work" class="hidden">
+    <div class="meta"><span id="pos"></span><span id="sid"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="card">
+      <div class="sentence" id="text"></div>
+      <div class="meter"><div id="lvl"></div></div>
+      <div class="state" id="state"></div>
+      <div class="controls">
+        <button id="btnRec" class="primary">● রেকর্ড (Space)</button>
+        <button id="btnPlay">▶ শুনুন (P)</button>
+        <button id="btnPrev">← আগের</button>
+        <button id="btnNext">পরের →</button>
+        <button id="btnSkip">বাক্যটি বাদ দিন (S)</button>
+      </div>
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> রেকর্ড শুরু / থামান — থামালেই সেভ হয়ে পরের বাক্যে যাবে।
+      &nbsp; <kbd>←</kbd> আগের বাক্যে ফিরে আবার রেকর্ড &nbsp; <kbd>→</kbd> পরের
+      &nbsp; <kbd>P</kbd> শেষ রেকর্ডিং শুনুন &nbsp; <kbd>S</kbd> ভুল/অস্পষ্ট বাক্য বাদ দিন<br>
+      রেকর্ড চাপার পর আধা সেকেন্ড চুপ থেকে পড়া শুরু করুন; শেষ করে আধা সেকেন্ড পর থামান।
+    </div>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+let rootDir = null, sessDir = null, session = null, idx = 0;
+let done = {}, skipped = {};
+let ctx = null, stream = null, node = null, chunks = [], recording = false, startedAt = 0, lastUrl = null;
+
+$("btnFolder").onclick = async () => {
+  if (!window.showDirectoryPicker) { alert("এই ব্রাউজারে কাজ করবে না। Chrome বা Edge ব্যবহার করুন।"); return; }
+  rootDir = await window.showDirectoryPicker({ mode: "readwrite" });
+  $("setup").textContent = "ফোল্ডার: " + rootDir.name;
+  $("btnScript").disabled = false;
+};
+$("btnScript").onclick = () => $("fileScript").click();
+$("fileScript").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  session = JSON.parse(await f.text());
+  const name = "session_" + String(session.session).padStart(2, "0");
+  sessDir = await rootDir.getDirectoryHandle(name, { create: true });
+  done = {}; skipped = {};
+  for await (const [n, h] of sessDir.entries()) {
+    if (n.endsWith(".wav")) done[n.slice(0, -4)] = true;
+  }
+  try { skipped = JSON.parse(await (await (await sessDir.getFileHandle("skipped.json")).getFile()).text()); } catch {}
+  idx = session.sentences.findIndex((s) => !done[s.id] && !skipped[s.id]);
+  if (idx < 0) idx = 0;
+  await initMic();
+  $("work").classList.remove("hidden");
+  $("setup").textContent = `ফোল্ডার: ${rootDir.name} / ${name}`;
+  show();
+};
+
+async function initMic() {
+  if (ctx) return;
+  stream = await navigator.mediaDevices.getUserMedia({ audio: {
+    channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  ctx = new AudioContext();
+  const src = ctx.createMediaStreamSource(stream);
+  const code = `class Tap extends AudioWorkletProcessor { process(i){ const c=i[0]&&i[0][0]; if(c) this.port.postMessage(c.slice(0)); return true; } }
+    registerProcessor('tap', Tap);`;
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: "application/javascript" })));
+  node = new AudioWorkletNode(ctx, "tap");
+  node.port.onmessage = (ev) => {
+    const d = ev.data; let pk = 0;
+    for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > pk) pk = a; }
+    const lvl = $("lvl"); lvl.style.width = Math.min(100, pk * 100) + "%";
+    lvl.style.background = pk > 0.97 ? "var(--bad)" : pk > 0.7 ? "var(--warn)" : "var(--ok)";
+    if (recording) chunks.push(d);
+  };
+  src.connect(node);
+}
+
+function show() {
+  const s = session.sentences[idx];
+  $("text").textContent = s.text;
+  $("sid").textContent = s.id + (done[s.id] ? "  ✓ রেকর্ড আছে" : skipped[s.id] ? "  ✗ বাদ" : "");
+  const n = Object.keys(done).length + Object.keys(skipped).length;
+  $("pos").textContent = `বাক্য ${idx + 1} / ${session.sentences.length} · শেষ হয়েছে ${n}`;
+  $("bar").style.width = (100 * n / session.sentences.length) + "%";
+  if (!recording) setState("", "");
+}
+function setState(msg, cls) { const el = $("state"); el.textContent = msg; el.className = "state " + cls; }
+
+async function toggle() {
+  if (!session) return;
+  if (ctx.state === "suspended") await ctx.resume();
+  if (!recording) {
+    chunks = []; recording = true; startedAt = performance.now();
+    $("btnRec").textContent = "■ থামান (Space)";
+    setState("● রেকর্ড হচ্ছে…", "rec");
+    return;
+  }
+  recording = false;
+  $("btnRec").textContent = "● রেকর্ড (Space)";
+  const total = chunks.reduce((a, c) => a + c.length, 0);
+  const pcm = new Float32Array(total); let o = 0;
+  for (const c of chunks) { pcm.set(c, o); o += c.length; }
+  const secs = total / ctx.sampleRate;
+  let pk = 0; for (let i = 0; i < pcm.length; i++) { const a = Math.abs(pcm[i]); if (a > pk) pk = a; }
+  if (secs < 0.8) { setState("খুব ছোট — আবার রেকর্ড করুন।", "bad"); return; }
+  const s = session.sentences[idx];
+  const wav = encodeWav(pcm, ctx.sampleRate);
+  const fh = await sessDir.getFileHandle(s.id + ".wav", { create: true });
+  const w = await fh.createWritable(); await w.write(wav); await w.close();
+  if (lastUrl) URL.revokeObjectURL(lastUrl);
+  lastUrl = URL.createObjectURL(wav);
+  done[s.id] = true; delete skipped[s.id];
+  await writeMeta();
+  let note = `সেভ হয়েছে (${secs.toFixed(1)} সে.)`, cls = "ok";
+  if (pk > 0.97) { note += " — আওয়াজ ফেটে গেছে, মাইক একটু দূরে নিন ও ← চেপে আবার নিন"; cls = "bad"; }
+  else if (pk < 0.12) { note += " — আওয়াজ খুব কম, মাইকের কাছে আসুন"; cls = "warn"; }
+  setState("✓ " + note, cls);
+  if (cls === "ok") setTimeout(() => { if (!recording) next(); }, 600);
+}
+
+function encodeWav(f32, rate) {
+  const buf = new ArrayBuffer(44 + f32.length * 2), v = new DataView(buf);
+  const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0, "RIFF"); v.setUint32(4, 36 + f32.length * 2, true); ws(8, "WAVE"); ws(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  ws(36, "data"); v.setUint32(40, f32.length * 2, true);
+  for (let i = 0; i < f32.length; i++) { const x = Math.max(-1, Math.min(1, f32[i])); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true); }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+async function writeMeta() {
+  const lines = ["audio_file|text"];
+  for (const s of session.sentences) if (done[s.id]) lines.push(`${s.id}.wav|${s.text}`);
+  let w = await (await sessDir.getFileHandle("metadata.csv", { create: true })).createWritable();
+  await w.write(lines.join("\n") + "\n"); await w.close();
+  w = await (await sessDir.getFileHandle("skipped.json", { create: true })).createWritable();
+  await w.write(JSON.stringify(skipped, null, 1)); await w.close();
+}
+
+async function skip() {
+  const s = session.sentences[idx];
+  skipped[s.id] = s.text;
+  if (done[s.id]) { delete done[s.id]; try { await sessDir.removeEntry(s.id + ".wav"); } catch {} }
+  await writeMeta(); next();
+}
+function next() { if (idx < session.sentences.length - 1) { idx++; show(); } else { show(); setState("এই সেশন শেষ! পরের সেশন ফাইল খুলুন।", "ok"); } }
+function prev() { if (idx > 0) { idx--; show(); } }
+async function play() {
+  const s = session.sentences[idx];
+  try {
+    const f = await (await sessDir.getFileHandle(s.id + ".wav")).getFile();
+    new Audio(URL.createObjectURL(f)).play();
+  } catch { setState("এই বাক্যের রেকর্ডিং নেই।", "warn"); }
+}
+
+$("btnRec").onclick = toggle; $("btnNext").onclick = next; $("btnPrev").onclick = prev;
+$("btnSkip").onclick = skip; $("btnPlay").onclick = play;
+document.addEventListener("keydown", (e) => {
+  if (!session || e.target.tagName === "INPUT") return;
+  if (e.code === "Space") { e.preventDefault(); toggle(); }
+  else if (recording) return;
+  else if (e.key === "ArrowRight") next();
+  else if (e.key === "ArrowLeft") prev();
+  else if (e.key === "p" || e.key === "P") play();
+  else if (e.key === "s" || e.key === "S") skip();
+});
+</script>
+</body>
+</html>

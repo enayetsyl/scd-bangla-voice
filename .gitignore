@@ -1,0 +1,23 @@
+# secrets
+.env
+*.token
+
+# voice recordings and anything built from them: they live in a PRIVATE Hugging Face dataset, never in git
+data/
+recordings/
+*.wav
+*.mp3
+*.flac
+*.m4a
+
+# model files: private Hugging Face model repo
+*.pt
+*.safetensors
+ckpts/
+
+# local config with machine paths
+config/sources.json
+
+__pycache__/
+.ipynb_checkpoints/
+.venv/

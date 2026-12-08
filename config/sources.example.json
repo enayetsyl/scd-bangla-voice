@@ -1,0 +1,155 @@
+{
+  "_note": "Copy to config/sources.json (git-ignored) and point the paths at the book text on this machine. 'glob' is optional.",
+  "sources": [
+    {
+      "tag": "C2-Bangla",
+      "path": "C:/Users/HP/Downloads/md book/C2 Ban Md file",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C3-Bangla",
+      "path": "C:/Users/HP/Downloads/md book/C3 Ban md Book",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C4-Bangla",
+      "path": "C:/Users/HP/Downloads/md book/C4 Ban md file",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C5-Bangla",
+      "path": "C:/Users/HP/Downloads/md book/C5 Ban md file",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C6-Anandapath",
+      "path": "C:/Users/HP/Downloads/md book/আনন্দপাঠ md book",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C6-Charupath",
+      "path": "C:/Users/HP/Downloads/md book/C6_BAN_CHA_Charupath_md book",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "Grammar",
+      "path": "C:/Users/HP/Downloads/md book/বাংলা ব্যাকরণ ও নির্মিতি md book",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C3-BGS",
+      "path": "C:/Users/HP/Downloads/md book/C3 BGS md file",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C4-BGS",
+      "path": "C:/Users/HP/Downloads/md book/C4 BGS md book",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C5-BGS",
+      "path": "C:/Users/HP/Downloads/md book/C5 BGS md file",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C6-BGS",
+      "path": "C:/Users/HP/Downloads/md book/Class 6 Bangladesh & Global Studies md file",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C3-Science",
+      "path": "C:/Users/HP/Downloads/md book/C3 Sci Md book",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C4-Science",
+      "path": "C:/Users/HP/Downloads/md book/C4 Sci md book",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C5-Science",
+      "path": "C:/Users/HP/Downloads/md book/C5 Science md file",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "C6-Science",
+      "path": "C:/Users/HP/Downloads/md book/Class 6 Science md book",
+      "glob": [
+        "*.md"
+      ]
+    },
+    {
+      "tag": "Islam-C3",
+      "path": "C:/Users/HP/Downloads/md book/C3_ISL_FULL_BOOK.md",
+      "questions_only": true
+    },
+    {
+      "tag": "Islam-C4",
+      "path": "C:/Users/HP/Downloads/md book/C4_ISL_Source_FULLBOOK.md",
+      "questions_only": true
+    },
+    {
+      "tag": "Islam-C5",
+      "path": "C:/Users/HP/Downloads/md book/C5_ISL_Source_ALL.md",
+      "questions_only": true
+    },
+    {
+      "tag": "Islam-C6",
+      "path": "C:/Users/HP/Downloads/md book/C6_ISL_Source_ALL.md",
+      "questions_only": true
+    },
+    {
+      "tag": "Math-word-problems",
+      "path": "C:/Users/HP/Downloads/md book",
+      "glob": [
+        "C* Math*/*.md",
+        "Class 6 Mathematics md file/*.md"
+      ]
+    },
+    {
+      "tag": "Stories",
+      "path": "C:/Users/HP/Downloads/Story",
+      "glob": [
+        "**/*.docx"
+      ],
+      "dialogue_ok": true
+    },
+    {
+      "tag": "Jhorer-Raat",
+      "path": "C:/Users/HP/Downloads/Bangla Voice Test/book_page5_text.txt",
+      "dialogue_ok": true
+    }
+  ],
+  "always_include": [
+    "Stories",
+    "Jhorer-Raat"
+  ]
+}
