@@ -2,42 +2,49 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>SCD Voice Recorder</title>
 <style>
   :root { --bg:#f6f4ef; --ink:#1d2321; --muted:#6b726f; --ok:#2e7d4f; --warn:#b26a00; --bad:#b3261e; --card:#fff; --line:#e3dfd6; }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin:0; font-family: "Noto Sans Bengali","Hind Siliguri","Nirmala UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); }
-  header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:12px 20px; border-bottom:1px solid var(--line); background:var(--card); }
-  header h1 { font-size:18px; margin:0 12px 0 0; }
-  button { font:inherit; font-size:15px; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  header { padding:12px 16px; border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { font-size:18px; margin:0 0 8px; }
+  .setup { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  button { font:inherit; font-size:16px; padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
   button.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
   button:disabled { opacity:.45; cursor:default; }
-  main { max-width:980px; margin:0 auto; padding:24px 20px 60px; }
   .status { color:var(--muted); font-size:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px; margin-top:18px; }
-  .sentence { font-size:38px; line-height:1.6; min-height:130px; }
-  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:14px; margin-bottom:10px; }
-  .meter { height:14px; background:#eee; border-radius:7px; overflow:hidden; margin-top:18px; }
-  .meter > div { height:100%; width:0; background:var(--ok); transition:width .05s; }
-  .state { font-size:20px; margin-top:14px; min-height:30px; }
-  .rec { color:var(--bad); font-weight:700; }
-  .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
-  .keys { margin-top:18px; color:var(--muted); font-size:15px; line-height:1.9; }
-  kbd { background:#fff; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 7px; font-family:inherit; }
-  .progress { height:6px; background:#e7e3da; border-radius:3px; margin-top:12px; overflow:hidden; }
+  main { max-width:980px; margin:0 auto; padding:16px 16px 40px; }
+  .meta { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:14px; margin-bottom:8px; flex-wrap:wrap; }
+  .progress { height:6px; background:#e7e3da; border-radius:3px; overflow:hidden; }
   .progress > div { height:100%; background:var(--ok); width:0; }
-  .controls { display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
-  .hidden { display:none; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-top:14px; }
+  .sentence { font-size:clamp(24px, 6vw, 38px); line-height:1.6; min-height:110px; }
+  .meter { height:14px; background:#eee; border-radius:7px; overflow:hidden; margin-top:16px; }
+  .meter > div { height:100%; width:0; background:var(--ok); transition:width .05s; }
+  .state { font-size:18px; margin-top:12px; min-height:28px; }
+  .rec { color:var(--bad); font-weight:700; } .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  .bigrec { display:block; width:100%; margin-top:16px; padding:22px; font-size:22px; border-radius:14px; background:var(--ink); color:#fff; border:0; }
+  .bigrec.on { background:var(--bad); }
+  .row { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:10px; }
+  .row button { padding:12px 6px; font-size:15px; }
+  .keys { margin-top:14px; color:var(--muted); font-size:14px; line-height:1.9; }
+  kbd { background:#fff; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 6px; font-family:inherit; }
+  .done { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .hidden { display:none !important; }
+  @media (max-width: 640px) { .keys { display:none; } }
 </style>
 </head>
 <body>
 <header>
   <h1>SCD ভয়েস রেকর্ডার</h1>
-  <button id="btnFolder" class="primary">১. রেকর্ডিং ফোল্ডার বেছে নিন</button>
-  <button id="btnScript" disabled>২. সেশন ফাইল খুলুন</button>
-  <input id="fileScript" type="file" accept=".json" class="hidden">
-  <span class="status" id="setup">Chrome বা Edge ব্যবহার করুন।</span>
+  <div class="setup">
+    <button id="btnScript" class="primary">সেশন ফাইল খুলুন</button>
+    <button id="btnFolder" class="hidden">ল্যাপটপে ফোল্ডারে সেভ করুন (ঐচ্ছিক)</button>
+    <input id="fileScript" type="file" accept=".json,application/json" class="hidden">
+    <span class="status" id="setup">session_XX.json ফাইলটি খুলুন।</span>
+  </div>
 </header>
 <main>
   <div id="work" class="hidden">
@@ -47,64 +54,95 @@
       <div class="sentence" id="text"></div>
       <div class="meter"><div id="lvl"></div></div>
       <div class="state" id="state"></div>
-      <div class="controls">
-        <button id="btnRec" class="primary">● রেকর্ড (Space)</button>
-        <button id="btnPlay">▶ শুনুন (P)</button>
+      <button id="btnRec" class="bigrec">● রেকর্ড</button>
+      <div class="row">
         <button id="btnPrev">← আগের</button>
+        <button id="btnPlay">▶ শুনুন</button>
+        <button id="btnSkip">বাদ দিন</button>
         <button id="btnNext">পরের →</button>
-        <button id="btnSkip">বাক্যটি বাদ দিন (S)</button>
       </div>
     </div>
+    <div class="done">
+      <button id="btnZip" class="primary">⬇ সেশন ডাউনলোড (zip)</button>
+      <span class="status" id="zipInfo"></span>
+    </div>
     <div class="keys">
-      <kbd>Space</kbd> রেকর্ড শুরু / থামান — থামালেই সেভ হয়ে পরের বাক্যে যাবে।
-      &nbsp; <kbd>←</kbd> আগের বাক্যে ফিরে আবার রেকর্ড &nbsp; <kbd>→</kbd> পরের
-      &nbsp; <kbd>P</kbd> শেষ রেকর্ডিং শুনুন &nbsp; <kbd>S</kbd> ভুল/অস্পষ্ট বাক্য বাদ দিন<br>
-      রেকর্ড চাপার পর আধা সেকেন্ড চুপ থেকে পড়া শুরু করুন; শেষ করে আধা সেকেন্ড পর থামান।
+      ল্যাপটপে: <kbd>Space</kbd> রেকর্ড শুরু/থামান (থামালেই সেভ, তারপর পরের বাক্য) · <kbd>←</kbd> আগের ·
+      <kbd>→</kbd> পরের · <kbd>P</kbd> শুনুন · <kbd>S</kbd> বাদ দিন
     </div>
   </div>
 </main>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
-let rootDir = null, sessDir = null, session = null, idx = 0;
-let done = {}, skipped = {};
-let ctx = null, stream = null, node = null, chunks = [], recording = false, startedAt = 0, lastUrl = null;
+const pad2 = (n) => String(n).padStart(2, "0");
+
+// ---------- storage: clips live in the browser (IndexedDB); on a laptop they can also go to a folder ----------
+const DB_NAME = "scd-voice", STORE = "clips";
+let db = null;
+function openDb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+function idb(mode, fn) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(STORE, mode); const st = tx.objectStore(STORE);
+    const out = fn(st); tx.oncomplete = () => res(out && out.result); tx.onerror = () => rej(tx.error);
+  });
+}
+const put = (k, v) => idb("readwrite", (s) => s.put(v, k));
+const get = (k) => idb("readonly", (s) => s.get(k));
+const del = (k) => idb("readwrite", (s) => s.delete(k));
+const keys = () => idb("readonly", (s) => s.getAllKeys());
+
+let folder = null;          // optional laptop folder (File System Access API)
+let session = null, sname = "", idx = 0, done = {}, skipped = {};
+let ctx = null, stream = null, recording = false, chunks = [], wakeLock = null;
+
+const isPhone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+if (window.showDirectoryPicker && !isPhone) $("btnFolder").classList.remove("hidden");
 
 $("btnFolder").onclick = async () => {
-  if (!window.showDirectoryPicker) { alert("এই ব্রাউজারে কাজ করবে না। Chrome বা Edge ব্যবহার করুন।"); return; }
-  rootDir = await window.showDirectoryPicker({ mode: "readwrite" });
-  $("setup").textContent = "ফোল্ডার: " + rootDir.name;
-  $("btnScript").disabled = false;
+  folder = await window.showDirectoryPicker({ mode: "readwrite" });
+  $("setup").textContent = "ফোল্ডার: " + folder.name + " — এবার সেশন ফাইল খুলুন।";
 };
 $("btnScript").onclick = () => $("fileScript").click();
 $("fileScript").onchange = async (e) => {
   const f = e.target.files[0]; if (!f) return;
-  session = JSON.parse(await f.text());
-  const name = "session_" + String(session.session).padStart(2, "0");
-  sessDir = await rootDir.getDirectoryHandle(name, { create: true });
-  done = {}; skipped = {};
-  for await (const [n, h] of sessDir.entries()) {
-    if (n.endsWith(".wav")) done[n.slice(0, -4)] = true;
-  }
-  try { skipped = JSON.parse(await (await (await sessDir.getFileHandle("skipped.json")).getFile()).text()); } catch {}
+  try { session = JSON.parse(await f.text()); } catch { alert("এটি সঠিক সেশন ফাইল নয়।"); return; }
+  if (!session.sentences) { alert("এটি সঠিক সেশন ফাইল নয়।"); return; }
+  sname = "session_" + pad2(session.session);
+  db = db || await openDb();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  done = {};
+  for (const k of await keys()) if (k.startsWith(sname + "/") && k.endsWith(".wav")) done[k.slice(sname.length + 1, -4)] = true;
+  skipped = (await get(sname + "/skipped")) || {};
   idx = session.sentences.findIndex((s) => !done[s.id] && !skipped[s.id]);
   if (idx < 0) idx = 0;
-  await initMic();
+  try { await initMic(); } catch (err) { alert("মাইক চালু করা যায়নি। ব্রাউজারকে মাইকের অনুমতি দিন।\n" + err); return; }
   $("work").classList.remove("hidden");
-  $("setup").textContent = `ফোল্ডার: ${rootDir.name} / ${name}`;
-  show();
+  $("setup").textContent = sname + (folder ? " · ফোল্ডার: " + folder.name : " · রেকর্ডিং এই ব্রাউজারে জমা থাকবে");
+  keepAwake(); show();
 };
+
+async function keepAwake() {
+  try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch {}
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && session) keepAwake(); });
 
 async function initMic() {
   if (ctx) return;
   stream = await navigator.mediaDevices.getUserMedia({ audio: {
     channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-  ctx = new AudioContext();
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
   const src = ctx.createMediaStreamSource(stream);
   const code = `class Tap extends AudioWorkletProcessor { process(i){ const c=i[0]&&i[0][0]; if(c) this.port.postMessage(c.slice(0)); return true; } }
     registerProcessor('tap', Tap);`;
   await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: "application/javascript" })));
-  node = new AudioWorkletNode(ctx, "tap");
+  const node = new AudioWorkletNode(ctx, "tap");
   node.port.onmessage = (ev) => {
     const d = ev.data; let pk = 0;
     for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > pk) pk = a; }
@@ -113,15 +151,17 @@ async function initMic() {
     if (recording) chunks.push(d);
   };
   src.connect(node);
+  const mute = ctx.createGain(); mute.gain.value = 0; node.connect(mute).connect(ctx.destination); // keeps the graph running
 }
 
 function show() {
   const s = session.sentences[idx];
   $("text").textContent = s.text;
-  $("sid").textContent = s.id + (done[s.id] ? "  ✓ রেকর্ড আছে" : skipped[s.id] ? "  ✗ বাদ" : "");
+  $("sid").textContent = s.id + (done[s.id] ? " ✓ রেকর্ড আছে" : skipped[s.id] ? " ✗ বাদ" : "");
   const n = Object.keys(done).length + Object.keys(skipped).length;
-  $("pos").textContent = `বাক্য ${idx + 1} / ${session.sentences.length} · শেষ হয়েছে ${n}`;
+  $("pos").textContent = `বাক্য ${idx + 1} / ${session.sentences.length} · শেষ ${n}`;
   $("bar").style.width = (100 * n / session.sentences.length) + "%";
+  $("zipInfo").textContent = `${Object.keys(done).length} টি রেকর্ডিং জমা আছে`;
   if (!recording) setState("", "");
 }
 function setState(msg, cls) { const el = $("state"); el.textContent = msg; el.className = "state " + cls; }
@@ -129,14 +169,14 @@ function setState(msg, cls) { const el = $("state"); el.textContent = msg; el.cl
 async function toggle() {
   if (!session) return;
   if (ctx.state === "suspended") await ctx.resume();
+  const btn = $("btnRec");
   if (!recording) {
-    chunks = []; recording = true; startedAt = performance.now();
-    $("btnRec").textContent = "■ থামান (Space)";
-    setState("● রেকর্ড হচ্ছে…", "rec");
+    chunks = []; recording = true;
+    btn.textContent = "■ থামান"; btn.classList.add("on");
+    setState("● রেকর্ড হচ্ছে… পড়া শেষ হলে থামান", "rec");
     return;
   }
-  recording = false;
-  $("btnRec").textContent = "● রেকর্ড (Space)";
+  recording = false; btn.textContent = "● রেকর্ড"; btn.classList.remove("on");
   const total = chunks.reduce((a, c) => a + c.length, 0);
   const pcm = new Float32Array(total); let o = 0;
   for (const c of chunks) { pcm.set(c, o); o += c.length; }
@@ -145,16 +185,14 @@ async function toggle() {
   if (secs < 0.8) { setState("খুব ছোট — আবার রেকর্ড করুন।", "bad"); return; }
   const s = session.sentences[idx];
   const wav = encodeWav(pcm, ctx.sampleRate);
-  const fh = await sessDir.getFileHandle(s.id + ".wav", { create: true });
-  const w = await fh.createWritable(); await w.write(wav); await w.close();
-  if (lastUrl) URL.revokeObjectURL(lastUrl);
-  lastUrl = URL.createObjectURL(wav);
+  await put(`${sname}/${s.id}.wav`, wav);
+  if (folder) await writeFolderFile(s.id + ".wav", wav);
   done[s.id] = true; delete skipped[s.id];
-  await writeMeta();
+  await saveSkipped();
   let note = `সেভ হয়েছে (${secs.toFixed(1)} সে.)`, cls = "ok";
-  if (pk > 0.97) { note += " — আওয়াজ ফেটে গেছে, মাইক একটু দূরে নিন ও ← চেপে আবার নিন"; cls = "bad"; }
-  else if (pk < 0.12) { note += " — আওয়াজ খুব কম, মাইকের কাছে আসুন"; cls = "warn"; }
-  setState("✓ " + note, cls);
+  if (pk > 0.97) { note += " — আওয়াজ ফেটে গেছে, ফোন/মাইক একটু দূরে নিন ও ← চেপে আবার নিন"; cls = "bad"; }
+  else if (pk < 0.12) { note += " — আওয়াজ খুব কম, একটু কাছে আসুন"; cls = "warn"; }
+  show(); setState("✓ " + note, cls);
   if (cls === "ok") setTimeout(() => { if (!recording) next(); }, 600);
 }
 
@@ -169,30 +207,79 @@ function encodeWav(f32, rate) {
   return new Blob([buf], { type: "audio/wav" });
 }
 
-async function writeMeta() {
+function metadataText() {
   const lines = ["audio_file|text"];
   for (const s of session.sentences) if (done[s.id]) lines.push(`${s.id}.wav|${s.text}`);
-  let w = await (await sessDir.getFileHandle("metadata.csv", { create: true })).createWritable();
-  await w.write(lines.join("\n") + "\n"); await w.close();
-  w = await (await sessDir.getFileHandle("skipped.json", { create: true })).createWritable();
-  await w.write(JSON.stringify(skipped, null, 1)); await w.close();
+  return lines.join("\n") + "\n";
+}
+async function saveSkipped() {
+  await put(sname + "/skipped", skipped);
+  if (folder) {
+    await writeFolderFile("metadata.csv", new Blob([metadataText()]));
+    await writeFolderFile("skipped.json", new Blob([JSON.stringify(skipped, null, 1)]));
+  }
+}
+async function writeFolderFile(name, blob) {
+  const dir = await folder.getDirectoryHandle(sname, { create: true });
+  const w = await (await dir.getFileHandle(name, { create: true })).createWritable();
+  await w.write(blob); await w.close();
 }
 
 async function skip() {
   const s = session.sentences[idx];
   skipped[s.id] = s.text;
-  if (done[s.id]) { delete done[s.id]; try { await sessDir.removeEntry(s.id + ".wav"); } catch {} }
-  await writeMeta(); next();
+  if (done[s.id]) { delete done[s.id]; await del(`${sname}/${s.id}.wav`); }
+  await saveSkipped(); next();
 }
-function next() { if (idx < session.sentences.length - 1) { idx++; show(); } else { show(); setState("এই সেশন শেষ! পরের সেশন ফাইল খুলুন।", "ok"); } }
+function next() {
+  if (idx < session.sentences.length - 1) { idx++; show(); }
+  else { show(); setState("এই সেশন শেষ! নিচের \"সেশন ডাউনলোড (zip)\" চাপুন।", "ok"); }
+}
 function prev() { if (idx > 0) { idx--; show(); } }
 async function play() {
-  const s = session.sentences[idx];
-  try {
-    const f = await (await sessDir.getFileHandle(s.id + ".wav")).getFile();
-    new Audio(URL.createObjectURL(f)).play();
-  } catch { setState("এই বাক্যের রেকর্ডিং নেই।", "warn"); }
+  const b = await get(`${sname}/${session.sentences[idx].id}.wav`);
+  if (b) new Audio(URL.createObjectURL(b)).play(); else setState("এই বাক্যের রেকর্ডিং নেই।", "warn");
 }
+
+// ---------- zip (store only; WAV does not compress) ----------
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+async function makeZip(files) {   // files: [{name, data: Uint8Array}]
+  const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); // UTF-8 names
+    h.setUint16(8, 0, true); h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true);
+    h.setUint16(26, name.length, true);
+    parts.push(h.buffer, name, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true); c.setUint16(28, name.length, true);
+    c.setUint32(42, offset, true);
+    central.push(c.buffer, name);
+    offset += 30 + name.length + sz;
+  }
+  const csize = central.reduce((a, b) => a + (b.byteLength || b.length), 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+  e.setUint32(12, csize, true); e.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, e.buffer], { type: "application/zip" });
+}
+$("btnZip").onclick = async () => {
+  const ids = session.sentences.filter((s) => done[s.id]).map((s) => s.id);
+  if (!ids.length) { alert("এখনো কোনো রেকর্ডিং নেই।"); return; }
+  $("zipInfo").textContent = "zip তৈরি হচ্ছে…";
+  const enc = new TextEncoder(), files = [];
+  for (const id of ids) files.push({ name: `${sname}/${id}.wav`, data: new Uint8Array(await (await get(`${sname}/${id}.wav`)).arrayBuffer()) });
+  files.push({ name: `${sname}/metadata.csv`, data: enc.encode(metadataText()) });
+  files.push({ name: `${sname}/skipped.json`, data: enc.encode(JSON.stringify(skipped, null, 1)) });
+  const blob = await makeZip(files);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `${sname}.zip`;
+  document.body.appendChild(a); a.click(); a.remove();
+  $("zipInfo").textContent = `${sname}.zip (${(blob.size / 1e6).toFixed(0)} MB) ডাউনলোড হয়েছে — WhatsApp-এ "Document" হিসেবে পাঠান।`;
+};
 
 $("btnRec").onclick = toggle; $("btnNext").onclick = next; $("btnPrev").onclick = prev;
 $("btnSkip").onclick = skip; $("btnPlay").onclick = play;
