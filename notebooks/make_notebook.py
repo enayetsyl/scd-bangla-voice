@@ -38,7 +38,7 @@ session to continue. Recordings and the model stay in private Hugging Face repos
 
 code(r"""
 # ---- settings -------------------------------------------------------------
-HF_USER        = "CHANGE-ME"                          # your Hugging Face username
+HF_USER        = "enayet"                             # your Hugging Face username
 DATASET_REPO   = f"{HF_USER}/scd-bangla-voice-data"   # private, filled by scripts/upload_dataset.py
 MODEL_REPO     = f"{HF_USER}/scd-bangla-voice-model"  # private, created here
 DATASET_NAME   = "scd_nushan"

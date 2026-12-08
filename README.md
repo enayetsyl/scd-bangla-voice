@@ -27,7 +27,7 @@ python scripts/build_script.py
 ```
 
 Kaggle: upload the notebook (*File → Import notebook*), add the secret `HF_TOKEN`, turn on GPU + Internet,
-set `HF_USER` in the first code cell, *Run All*. Accept the IndicF5 terms on Hugging Face once first.
+check `HF_USER` in the first code cell, *Run All*. Accept the IndicF5 terms on Hugging Face once first.
 
 ## Notes
 
