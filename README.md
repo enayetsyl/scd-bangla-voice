@@ -17,6 +17,12 @@ data and live in **private** Hugging Face repos; `.gitignore` keeps audio, model
 | 4. Upload | laptop | `python scripts/upload_dataset.py` pushes the sessions to the **private** HF dataset `<HF_USER>/scd-bangla-voice-data` (refuses if the repo is public) |
 | 5. Train | Kaggle | `notebooks/finetune_indicf5_kaggle.ipynb`: cleans the clips (24 kHz, trim, normalise), fine-tunes IndicF5, uploads `model_last.pt` to the **private** model repo every hour and at the end, resumes next session, exports `scd_voice_ema_fp16.safetensors`, and reads a test page |
 
+## One-tap links
+
+`recorder/?s=<name>` opens the recorder with `recorder/sessions/<name>.json` already loaded, so the speaker picks no file:
+`jolly-g1` (6 chants, one clip each), `voice-en-1`, `voice-en-2`, `voice-en-3` (100 English lines, about 16 minutes of speech).
+Session files hold text only. Recordings stay in the speaker's browser until they download the zip.
+
 ## Set-up
 
 ```bash
