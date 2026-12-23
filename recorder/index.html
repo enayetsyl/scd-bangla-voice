@@ -20,7 +20,10 @@
   .progress { height:6px; background:#e7e3da; border-radius:3px; overflow:hidden; }
   .progress > div { height:100%; background:var(--ok); width:0; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-top:14px; }
-  .sentence { font-size:clamp(24px, 6vw, 38px); line-height:1.6; min-height:110px; }
+  .sentence { font-size:clamp(24px, 6vw, 38px); line-height:1.6; min-height:110px; white-space:pre-line; }
+  .sentence.long { font-size:clamp(20px, 5vw, 28px); }
+  .hint { color:var(--muted); font-size:16px; line-height:1.6; margin-top:8px; }
+  .hint:empty { display:none; }
   .meter { height:14px; background:#eee; border-radius:7px; overflow:hidden; margin-top:16px; }
   .meter > div { height:100%; width:0; background:var(--ok); transition:width .05s; }
   .state { font-size:18px; margin-top:12px; min-height:28px; }
@@ -38,8 +41,9 @@
 </head>
 <body>
 <header>
-  <h1>SCD ভয়েস রেকর্ডার</h1>
+  <h1 id="title">SCD ভয়েস রেকর্ডার</h1>
   <div class="setup">
+    <button id="btnStart" class="primary hidden">🎙 শুরু করুন</button>
     <button id="btnScript" class="primary">সেশন ফাইল খুলুন</button>
     <button id="btnFolder" class="hidden">ল্যাপটপে ফোল্ডারে সেভ করুন (ঐচ্ছিক)</button>
     <input id="fileScript" type="file" accept=".json,application/json" class="hidden">
@@ -52,6 +56,7 @@
     <div class="progress"><div id="bar"></div></div>
     <div class="card">
       <div class="sentence" id="text"></div>
+      <div class="hint" id="hint"></div>
       <div class="meter"><div id="lvl"></div></div>
       <div class="state" id="state"></div>
       <button id="btnRec" class="bigrec">● রেকর্ড</button>
@@ -114,6 +119,10 @@ $("fileScript").onchange = async (e) => {
   const f = e.target.files[0]; if (!f) return;
   try { session = JSON.parse(await f.text()); } catch { alert("এটি সঠিক সেশন ফাইল নয়।"); return; }
   if (!session.sentences) { alert("এটি সঠিক সেশন ফাইল নয়।"); return; }
+  await startSession();
+};
+
+async function startSession() {
   sname = "session_" + pad2(session.session);
   db = db || await openDb();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
@@ -123,15 +132,35 @@ $("fileScript").onchange = async (e) => {
   idx = session.sentences.findIndex((s) => !done[s.id] && !skipped[s.id]);
   if (idx < 0) idx = 0;
   try { await initMic(); } catch (err) { alert("মাইক চালু করা যায়নি। ব্রাউজারকে মাইকের অনুমতি দিন।\n" + err); return; }
-  $("work").classList.remove("hidden");
-  $("setup").textContent = sname + (folder ? " · ফোল্ডার: " + folder.name : " · রেকর্ডিং এই ব্রাউজারে জমা থাকবে");
+  $("work").classList.remove("hidden"); $("btnStart").classList.add("hidden");
+  $("setup").textContent = (session.title ? "" : sname + " · ") + (folder ? "ফোল্ডার: " + folder.name : "রেকর্ডিং এই ব্রাউজারে জমা থাকবে");
+  if (session.title) $("title").textContent = session.title;
   keepAwake(); show();
-};
+}
+
+// ---------- one-tap link: recorder/?s=<name> loads recorder/sessions/<name>.json (scripts only, never audio) ----------
+const linkName = new URLSearchParams(location.search).get("s");
+if (linkName && /^[a-z0-9-]{1,40}$/.test(linkName)) (async () => {
+  $("btnScript").classList.add("hidden"); $("btnFolder").classList.add("hidden");
+  $("setup").textContent = "লোড হচ্ছে…";
+  try {
+    const r = await fetch(`sessions/${linkName}.json`, { cache: "no-cache" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    session = await r.json();
+    if (session.title) $("title").textContent = session.title;
+    $("btnStart").classList.remove("hidden");
+    $("setup").textContent = "শুরু করুন চাপুন, তারপর মাইকের অনুমতি (Allow) দিন।";
+  } catch (err) {
+    session = null; $("btnScript").classList.remove("hidden");
+    $("setup").textContent = "লিংকের লেখা লোড হয়নি। ইন্টারনেট দেখে পেজটি আবার খুলুন।";
+  }
+})();
+$("btnStart").onclick = async () => { $("btnStart").disabled = true; try { await startSession(); } finally { $("btnStart").disabled = false; } };
 
 async function keepAwake() {
   try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch {}
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && session) keepAwake(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && ctx) keepAwake(); });
 
 async function initMic() {
   if (ctx) return;
@@ -156,7 +185,8 @@ async function initMic() {
 
 function show() {
   const s = session.sentences[idx];
-  $("text").textContent = s.text;
+  $("text").textContent = s.text; $("text").classList.toggle("long", s.text.length > 130);
+  $("hint").textContent = s.hint || "";
   $("sid").textContent = s.id + (done[s.id] ? " ✓ রেকর্ড আছে" : skipped[s.id] ? " ✗ বাদ" : "");
   const n = Object.keys(done).length + Object.keys(skipped).length;
   $("pos").textContent = `বাক্য ${idx + 1} / ${session.sentences.length} · শেষ ${n}`;
@@ -167,7 +197,7 @@ function show() {
 function setState(msg, cls) { const el = $("state"); el.textContent = msg; el.className = "state " + cls; }
 
 async function toggle() {
-  if (!session) return;
+  if (!session || !ctx) return;
   if (ctx.state === "suspended") await ctx.resume();
   const btn = $("btnRec");
   if (!recording) {
@@ -190,8 +220,8 @@ async function toggle() {
   done[s.id] = true; delete skipped[s.id];
   await saveSkipped();
   let note = `সেভ হয়েছে (${secs.toFixed(1)} সে.)`, cls = "ok";
-  if (pk > 0.97) { note += " — আওয়াজ ফেটে গেছে, ফোন/মাইক একটু দূরে নিন ও ← চেপে আবার নিন"; cls = "bad"; }
-  else if (pk < 0.12) { note += " — আওয়াজ খুব কম, একটু কাছে আসুন"; cls = "warn"; }
+  if (pk > 0.97) { note += " — আওয়াজ ফেটে গেছে, ফোন/মাইক একটু দূরে নিন, তারপর আবার ● রেকর্ড চাপুন"; cls = "bad"; }
+  else if (pk < 0.12) { note += " — আওয়াজ খুব কম, একটু কাছে এসে আবার ● রেকর্ড চাপুন"; cls = "warn"; }
   show(); setState("✓ " + note, cls);
   if (cls === "ok") setTimeout(() => { if (!recording) next(); }, 600);
 }
@@ -209,7 +239,7 @@ function encodeWav(f32, rate) {
 
 function metadataText() {
   const lines = ["audio_file|text"];
-  for (const s of session.sentences) if (done[s.id]) lines.push(`${s.id}.wav|${s.text}`);
+  for (const s of session.sentences) if (done[s.id]) lines.push(`${s.id}.wav|${s.text.replace(/\s*\n\s*/g, " ")}`);
   return lines.join("\n") + "\n";
 }
 async function saveSkipped() {
@@ -284,7 +314,7 @@ $("btnZip").onclick = async () => {
 $("btnRec").onclick = toggle; $("btnNext").onclick = next; $("btnPrev").onclick = prev;
 $("btnSkip").onclick = skip; $("btnPlay").onclick = play;
 document.addEventListener("keydown", (e) => {
-  if (!session || e.target.tagName === "INPUT") return;
+  if (!session || !ctx || e.target.tagName === "INPUT") return;
   if (e.code === "Space") { e.preventDefault(); toggle(); }
   else if (recording) return;
   else if (e.key === "ArrowRight") next();
