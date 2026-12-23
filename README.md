@@ -20,7 +20,7 @@ data and live in **private** Hugging Face repos; `.gitignore` keeps audio, model
 ## One-tap links
 
 `recorder/?s=<name>` opens the recorder with `recorder/sessions/<name>.json` already loaded, so the speaker picks no file:
-`jolly-g1` (18 chant clips), `voice-en-1`, `voice-en-2`, `voice-en-3` (100 English lines, about 16 minutes of speech).
+`jolly-g1` (6 chants, one clip each), `voice-en-1`, `voice-en-2`, `voice-en-3` (100 English lines, about 16 minutes of speech).
 Session files hold text only. Recordings stay in the speaker's browser until they download the zip.
 
 ## Set-up
