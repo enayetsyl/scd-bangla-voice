@@ -189,7 +189,7 @@ function show() {
   $("hint").textContent = s.hint || "";
   $("sid").textContent = s.id + (done[s.id] ? " ✓ রেকর্ড আছে" : skipped[s.id] ? " ✗ বাদ" : "");
   const n = Object.keys(done).length + Object.keys(skipped).length;
-  $("pos").textContent = `বাক্য ${idx + 1} / ${session.sentences.length} · শেষ ${n}`;
+  $("pos").textContent = `${session.unit || "বাক্য"} ${idx + 1} / ${session.sentences.length} · শেষ ${n}`;
   $("bar").style.width = (100 * n / session.sentences.length) + "%";
   $("zipInfo").textContent = `${Object.keys(done).length} টি রেকর্ডিং জমা আছে`;
   if (!recording) setState("", "");
@@ -212,7 +212,7 @@ async function toggle() {
   for (const c of chunks) { pcm.set(c, o); o += c.length; }
   const secs = total / ctx.sampleRate;
   let pk = 0; for (let i = 0; i < pcm.length; i++) { const a = Math.abs(pcm[i]); if (a > pk) pk = a; }
-  if (secs < 0.8) { setState("খুব ছোট — আবার রেকর্ড করুন।", "bad"); return; }
+  if (secs < (session.min_seconds || 0.8)) { setState("খুব ছোট — আবার রেকর্ড করুন।", "bad"); return; }
   const s = session.sentences[idx];
   const wav = encodeWav(pcm, ctx.sampleRate);
   await put(`${sname}/${s.id}.wav`, wav);
@@ -221,7 +221,7 @@ async function toggle() {
   await saveSkipped();
   let note = `সেভ হয়েছে (${secs.toFixed(1)} সে.)`, cls = "ok";
   if (pk > 0.97) { note += " — আওয়াজ ফেটে গেছে, ফোন/মাইক একটু দূরে নিন, তারপর আবার ● রেকর্ড চাপুন"; cls = "bad"; }
-  else if (pk < 0.12) { note += " — আওয়াজ খুব কম, একটু কাছে এসে আবার ● রেকর্ড চাপুন"; cls = "warn"; }
+  else if (pk < (session.min_peak || 0.12)) { note += " — আওয়াজ খুব কম, একটু কাছে এসে আবার ● রেকর্ড চাপুন"; cls = "warn"; }
   show(); setState("✓ " + note, cls);
   if (cls === "ok") setTimeout(() => { if (!recording) next(); }, 600);
 }
