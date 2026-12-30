@@ -1,0 +1,217 @@
+{
+ "session": "jolly_3_both",
+ "title": "৩. সাউন্ড আর ছড়া একসাথে (৪২টি)",
+ "unit": "ছড়া",
+ "sentences": [
+  {
+   "id": "chant01_s",
+   "text": "Sssss, sssss, sun and sand,\nSssss, sssss, soap in my hand!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা snake শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant02_a",
+   "text": "/a/, /a/, /a/,\nAnts are on my arm!\n/a/, /a/, /a/,\nBrush them off, no harm!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা ant শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant03_t",
+   "text": "/t/, /t/, /t/: tea on the table top,\n/t/, /t/, /t/: tap, tap, tap, stop!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা tennis শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant04_i",
+   "text": "/i/, /i/, /i/: ink in a tin,\n/i/, /i/, /i/: let the sound begin!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা ink শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant05_p",
+   "text": "/p/, /p/, /p/: Paper, pencil, pen,\n/p/, /p/, /p/: Say it if you can!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা puff শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant06_n",
+   "text": "Nnnnn, nnnnn, a needle and a net,\nNnnnn, nnnnn, nine ducks, all wet!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা net শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant07_ck",
+   "text": "/k/, /k/, /k/: the crab's claws click,\n/k/, /k/, /k/: come back, quick, quick!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা cat শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant08_e",
+   "text": "/e/, /e/, /e/: eggs in the hen's nest,\n/e/, /e/, /e/: eggs for breakfast are the best!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা egg শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant09_h",
+   "text": "/h/, /h/, /h/: Hop, hop, hop,\n/h/, /h/, /h/: Don't let the ball drop!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা hop শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant10_r",
+   "text": "Rrrrr, rrrrr, a rabbit in the rain,\nRrrrr, rrrrr, runs home again!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা rag শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant11_m",
+   "text": "Mmmmm, mmmmm, a meal of meat for me,\nMmmmm, mmmmm, a mango from the tree!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা meal শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant12_d",
+   "text": "/d/, /d/, /d/: pat the dough,\n/d/, /d/, /d/: down, down, nice and slow!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা drum শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant13_g",
+   "text": "/g/, /g/, /g/: grey water, off you go,\n/g/, /g/, /g/: gurgle, gurgle, down below!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা gurgle শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant14_o",
+   "text": "/o/, /o/, /o/: the light is on,\n/o/, /o/, /o/: off! The light is gone!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা on শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant15_u",
+   "text": "/u/, /u/, /u/: up, umbrella, up!\n/u/, /u/, /u/: rain is falling in the cup!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা umbrella শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant16_l",
+   "text": "Lllll, lllll, a little lick,\nLllll, lllll, a lemon lolly on a stick!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা lollipop শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant17_f",
+   "text": "Fffff, fffff, the fish is fat,\nFffff, fffff, now the fish is flat!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা fish শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant18_b",
+   "text": "/b/, /b/, /b/: bat and ball,\n/b/, /b/, /b/: bang! It is over the wall!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা bat শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant19_ai",
+   "text": "/ai/, /ai/, /ai/: I can't hear in the rain,\n/ai/, /ai/, /ai/: wait, wait, here comes the train!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা pain শব্দের মাঝখানে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant20_j",
+   "text": "/j/, /j/, /j/: Jelly in a jar,\n/j/, /j/, /j/: Wobble where you are!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা jam শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant21_oa",
+   "text": "/oa/, /oa/, /oa/: oh no, the goat!\n/oa/, /oa/, /oa/: It is eating my coat!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা goat শব্দের মাঝখানে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant22_ie",
+   "text": "/ie/, /ie/, /ie/: A pie for you and me,\n/ie/, /ie/, /ie/: One slice, two, three!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা tie শব্দের শেষে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant23_ee",
+   "text": "/ee/, /ee/, /ee/: a little seed is all I see,\n/ee/, /ee/, /ee/: one day, a big green tree!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা bee শব্দের শেষে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant24_or",
+   "text": "/or/, /or/, /or/: Corn in a pot!\n/or/, /or/, /or/: The horse likes it a lot!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা fork শব্দের মাঝখানে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant25_z",
+   "text": "Zzzzz, zzzzz, buzz, buzz, busy bee,\nZzzzz, zzzzz, zig and zag from tree to tree!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা buzz শব্দের শেষে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant26_w",
+   "text": "/w/, /w/, /w/: Winter wind blows,\n/w/, /w/, /w/: Where it goes, nobody knows!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা wind শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant27_ng",
+   "text": "/ng/, /ng/, /ng/: he is big and strong,\n/ng/, /ng/, /ng/: he is lifting all day long!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা strong শব্দের শেষে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant28_v",
+   "text": "Vvvvv, vvvvv, a van full of veg,\nVvvvv, vvvvv, it stops at the village edge!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা van শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant29_oo-short",
+   "text": "/oo/, /oo/, /oo/: look, look, look,\n/oo/, /oo/, /oo/: I have a good book!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা book শব্দের মাঝখানে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant30_oo-long",
+   "text": "/oo/, /oo/, /oo/: here is the moon,\n/oo/, /oo/, /oo/: cuckoo, come back soon!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা moon শব্দের মাঝখানে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant31_y",
+   "text": "/y/, /y/, /y/: yogurt in a pot,\n/y/, /y/, /y/: yum! Yusuf ate the lot!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা yogurt শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant32_x",
+   "text": "/x/, /x/, /x/: six, six, six,\n/x/, /x/, /x/: the doctor has a bone to fix!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা fox শব্দের শেষে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant33_ch",
+   "text": "/ch/, /ch/, /ch/: chug, chug, down the track,\n/ch/, /ch/, /ch/: chicken and chips, a lovely snack!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা chicken শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant34_sh",
+   "text": "/sh/, /sh/, /sh/: hush, hush, hush,\n/sh/, /sh/, /sh/: shut the door and do not rush!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা hush শব্দের শেষে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant35_th-voiced",
+   "text": "/th/, /th/, /th/: This, that and those,\n/th/, /th/, /th/: These are the things I chose!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা this শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant36_th-unvoiced",
+   "text": "/th/, /th/, /th/: thumb on my tooth, one, two, three,\n/th/, /th/, /th/: three new teeth for you to see!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা three শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant37_qu",
+   "text": "/qu/, /qu/, /qu/: quick, quick, quack,\n/qu/, /qu/, /qu/: the ducks are coming quickly back!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা quack শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant38_ou",
+   "text": "/ou/, /ou/, /ou/: a thorn on the ground,\n/ou/, /ou/, /ou/: pull it out, safe and sound!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা ouch শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant39_oi",
+   "text": "/oi/, /oi/, /oi/: Coins, coins, coins,\n/oi/, /oi/, /oi/: Listen to their noise!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা oil শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant40_ue",
+   "text": "/ue/, /ue/, /ue/: next in the queue,\n/ue/, /ue/, /ue/: yes, it is you!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা cue শব্দের শেষে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant41_er",
+   "text": "/er/, /er/, /er/: Her turn to stir,\n/er/, /er/, /er/: Watch the mixer whirr!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা mixer শব্দের শেষে যেমন শোনায়। গানের মতো সুর করবে না।"
+  },
+  {
+   "id": "chant42_ar",
+   "text": "/ar/, /ar/, /ar/: open wide, say 'ar',\n/ar/, /ar/, /ar/: then go home in the car!",
+   "hint": "আগে সাউন্ড, তারপর ছড়া, একবারে বলো। সাউন্ডটা arm শব্দের শুরুতে যেমন শোনায়। গানের মতো সুর করবে না।"
+  }
+ ]
+}
