@@ -25,6 +25,8 @@
   .sentence.long { font-size:clamp(20px, 5vw, 28px); }
   .hint { color:var(--muted); font-size:16px; line-height:1.6; margin-top:8px; }
   .hint:empty { display:none; }
+  .mood { color:var(--warn); background:#fff6e5; border-radius:8px; padding:6px 10px; margin-bottom:12px; font-size:16px; font-style:italic; }
+  .mood:empty { display:none; }
   .meter { height:14px; background:#eee; border-radius:7px; overflow:hidden; margin-top:16px; }
   .meter > div { height:100%; width:0; background:var(--ok); transition:width .05s; }
   .state { font-size:18px; margin-top:12px; min-height:28px; }
@@ -52,10 +54,12 @@
   </div>
 </header>
 <main>
+  <p id="back" class="hidden"><a>← সব সেশনের তালিকা</a></p>
   <div id="work" class="hidden">
     <div class="meta"><span id="pos"></span><span id="sid"></span></div>
     <div class="progress"><div id="bar"></div></div>
     <div class="card">
+      <div class="mood" id="mood"></div>
       <div class="sentence" id="text"></div>
       <div class="hint" id="hint"></div>
       <div class="meter"><div id="lvl"></div></div>
@@ -149,6 +153,7 @@ if (linkName && /^[a-z0-9-]{1,40}$/.test(linkName)) (async () => {
     if (!r.ok) throw new Error("HTTP " + r.status);
     session = await r.json();
     if (session.title) $("title").textContent = session.title;
+    if (/^[a-z0-9-]+\/$/.test(session.back || "")) { $("back").firstElementChild.href = session.back; $("back").classList.remove("hidden"); }
     $("btnStart").classList.remove("hidden");
     $("setup").textContent = "শুরু করুন চাপুন, তারপর মাইকের অনুমতি (Allow) দিন।";
   } catch (err) {
@@ -188,6 +193,7 @@ function show() {
   const s = session.sentences[idx];
   $("text").textContent = s.text; $("text").classList.toggle("long", s.text.length > 130); $("text").classList.toggle("big", !!session.big);
   $("hint").textContent = s.hint || "";
+  $("mood").textContent = s.mood ? "(পড়বেন না) মেজাজ: " + s.mood : "";
   $("sid").textContent = s.id + (done[s.id] ? " ✓ রেকর্ড আছে" : skipped[s.id] ? " ✗ বাদ" : "");
   const n = Object.keys(done).length + Object.keys(skipped).length;
   $("pos").textContent = `${session.unit || "বাক্য"} ${idx + 1} / ${session.sentences.length} · শেষ ${n}`;
@@ -257,16 +263,18 @@ async function writeFolderFile(name, blob) {
 }
 
 async function skip() {
+  if (recording) return;
   const s = session.sentences[idx];
   skipped[s.id] = s.text;
   if (done[s.id]) { delete done[s.id]; await del(`${sname}/${s.id}.wav`); }
   await saveSkipped(); next();
 }
 function next() {
+  if (recording) return;
   if (idx < session.sentences.length - 1) { idx++; show(); }
   else { show(); setState("এই সেশন শেষ! নিচের \"সেশন ডাউনলোড (zip)\" চাপুন।", "ok"); }
 }
-function prev() { if (idx > 0) { idx--; show(); } }
+function prev() { if (!recording && idx > 0) { idx--; show(); } }
 async function play() {
   const b = await get(`${sname}/${session.sentences[idx].id}.wav`);
   if (b) new Audio(URL.createObjectURL(b)).play(); else setState("এই বাক্যের রেকর্ডিং নেই।", "warn");
